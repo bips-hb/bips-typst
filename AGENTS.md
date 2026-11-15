@@ -3,6 +3,11 @@
 Guidance for coding agents working on this repository. `CLAUDE.md` is a symlink
 to this file.
 
+**LLM tooling:** Agent work goes through DeutschlandGPT Code primarily. 
+It reads this file through the `CLAUDE.md` symlink; project
+skills and slash commands belong in `.deutschlandgpt/` (see its README), not in a
+tool-specific folder such as `.claude/`.
+
 **No version numbers live in this document on purpose.** `typst.toml` owns the
 Typst floor and the package version; `src/theme.typ` owns the Touying version.
 Read them instead of trusting a number written here. Anything this file pins
