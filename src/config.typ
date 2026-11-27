@@ -137,9 +137,14 @@
 // Footnote entry text size, as a fraction of the base body size
 #let font-scale-footnote = 0.8
 
-// Footnotes are lighter than body text so they recede behind the slide content.
+// Secondary text at the slide bottom (footnotes, slide-note): lighter than
+// body text so it recedes behind the slide content.
 #let font-color-footnote = luma(110)
 #let footnote-separator-stroke = 0.5pt + luma(160)
+
+// Placeholder box for figures not yet available
+#let placeholder-fill = luma(245)
+#let placeholder-stroke = (paint: luma(160), dash: "dashed")
 
 // Bottom page margin, shared by theme.typ's config-page and slides.typ's
 // header config-page (both set explicit margins that must match).

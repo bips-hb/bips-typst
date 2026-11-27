@@ -223,6 +223,54 @@ document's citation style and need a `bibliography()` somewhere in the document
 #citep(<label>)   // parenthetical: "(Author, Year)"   (natbib \citep)
 #sideref(<label>) // small citation pushed to the right edge (form: "prose" for textual)
 text#footcite(<label>) // superscript marker + the citation in the footnote area
+text#footcite(<a>, <b>) // several sources, one marker and one footnote line
+```
+
+Typst stacks footnotes one per line.
+To list several sources without spending that vertical space, use a slide note instead.
+
+### Slide notes
+
+One small grey line at the bottom of the slide, for sources or further reading.
+Entries sit side by side and add no markers to the slide text.
+Items are content, or `(label, url)` pairs that become links, with `base` prepended to each url.
+
+```typst
+#slide-note(citet(<a>), citet(<b>))   // "Author (Year) · Author (Year)"
+#slide-note(
+  prefix: [GitLab docs:],
+  base: "https://docs.gitlab.com/",
+  ("Groups", "user/group/"),
+  ("Projects", "user/project/"),
+)
+```
+
+The note floats to the bottom of the content area, above any footnotes.
+Write it first in the slide body and outside any column: a float only claims space that is still free, so placed after a slide-filling `#placeholder` it moves to a new page.
+
+### Placeholders
+
+Reserve space for an image that does not exist yet, with a description of what goes there.
+Swap the call for `image(...)` once the file exists.
+
+```typst
+#two-columns[
+  - Point one
+  - Point two
+][
+  #placeholder[Screenshot: the export dialog]
+]
+#placeholder(height: 6cm)[Forest plot of the main effects]
+```
+
+The default `height: 1fr` takes the space left on the slide, or in its column, so content written after it needs a fixed `height`.
+
+### Inline text helpers
+
+```typst
+_File_ #to _Export_                  // → for menu paths; markup has no -> outside math
+#mono[README.md]                     // monospace in the code font, sized like `raw`
+#link("https://example.org")[#mono[example.org]]   // unlike backticks, takes markup
 ```
 
 ### Compact list spacing

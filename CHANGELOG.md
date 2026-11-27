@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `#outline-slide()` — an agenda listing every section slide in BIPS blue, each with the number of its first slide and linked to it. Entries are sized to fill the slide: five fill it, fewer keep that size, more shrink to 0.7× body text. Its title is localized ("Outline" / "Gliederung").
+- `#slide-note()`: one small grey line at the slide bottom for sources or further reading, with entries side by side and no footnote markers in the text. `(label, url)` pairs become links, with an optional `base` url and `prefix`.
+- `#placeholder[]`: a dashed grey box that reserves space for an image not made yet, labelled with what goes there. By default it fills the space left on the slide or in its column.
+- `#mono[]`: monospace text in the theme's code font at inline-code size that, unlike backtick `raw`, still takes markup such as links and emphasis.
+- `#to`: a right arrow (→) for menu paths. Typst markup has no `->` shorthand outside math.
+- `#footcite()` takes several labels and puts them in one footnote behind one marker, separated by `sep` (default `"; "`).
 
 ### Changed
 

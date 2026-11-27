@@ -93,6 +93,11 @@
 
   // [Typst] Standard Typst formatting works as expected:
   - Inline `code` uses Fira Mono at matching metrics
+  // [BIPS] `#mono[]` works like `#strong[]`: it styles markup rather than
+  // quoting it verbatim as backticks do, so it can hold links or emphasis:
+  - `#mono[]` takes markup: #link("https://typst.app")[#mono[typst.app]], #mono[*bold*]
+  // [BIPS] `#to` is a right arrow; Typst markup has no `->` outside math:
+  - Menu paths: _File_ #to _Export_ #to _PDF_
   - Footnotes work naturally#footnote[Like this one — appears at the slide bottom.]
 ]
 
@@ -272,6 +277,27 @@
       image("/logo.png", width: 50%),
       caption: [The BIPS logo],
     )
+  ]
+]
+
+// [BIPS] `#placeholder[]` reserves space for a figure that does not exist
+// yet, labelled with what goes there. Swap in `image(...)` once it does.
+#bips-slide(title: "Placeholders for Figures")[
+  // [BIPS] `#slide-note()`: one grey line at the slide bottom, entries side by
+  // side. `(label, url)` pairs become links with `base` prepended. Write it
+  // first, so it claims its space before the placeholder fills the rest.
+  #slide-note(
+    prefix: [Typst docs:],
+    base: "https://typst.app/docs/reference/",
+    ("image", "visualize/image/"),
+    ("figure", "model/figure/"),
+  )
+  #two-columns(columns: (1fr, 1.4fr))[
+    While drafting, plan the layout before the figures exist.
+
+    The default `height: 1fr` fills the space left in the column or slide.
+  ][
+    #placeholder[Screenshot: the export dialog]
   ]
 ]
 

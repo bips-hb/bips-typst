@@ -302,9 +302,77 @@
 
 /// Footnote-area citation — numeric superscript inline, the citation in the
 /// footnote. Defaults to prose form (parentheses read poorly after a
-/// superscript).
-/// Example: text#footcite(<knuth1984>)
-#let footcite(label, form: "prose") = footnote(cite(label, form: form))
+/// superscript). Several labels share one marker and one footnote line.
+/// Example: text#footcite(<knuth1984>)   text#footcite(<a>, <b>)
+#let footcite(..labels, form: "prose", sep: "; ") = footnote(
+  labels.pos().map(l => cite(l, form: form)).join(sep),
+)
+
+// -------------------------------------------------------------------
+// Slide Notes and Placeholders
+// -------------------------------------------------------------------
+
+/// One small grey line at the slide bottom for sources or further reading.
+/// Unlike footnotes, entries sit side by side and add no markers to the text.
+/// Items are content, or `(label, url)` pairs turned into links; `base` is
+/// prepended to every pair's url.
+///
+/// It floats to the bottom of the content area, above any footnotes. Write it
+/// first in the slide body, outside any column: a float only claims space not
+/// yet taken, so after a slide-filling `placeholder` it moves to a new page.
+///
+/// Example: #slide-note(citet(<a>), citet(<b>))
+/// With links: #slide-note(prefix: [Docs:], base: "https://docs.gitlab.com/",
+///   ("Groups", "user/group/"), ("Projects", "user/project/"))
+#let slide-note(prefix: none, base: "", sep: [ · ], ..items) = {
+  let entries = items
+    .pos()
+    .map(it => if type(it) == array {
+      let (label, url) = it
+      link(base + url, label)
+    } else { it })
+  place(bottom + left, float: true, clearance: 0.6em, text(
+    size: font-em-small * 1em,
+    fill: font-color-footnote,
+  )[#if prefix != none [#prefix ]#entries.join(sep)])
+}
+
+/// Reserved space for an image or figure that is not available yet: a dashed
+/// grey box with a description of what goes there. Swap it for `image(...)`
+/// once the file exists. The default `height: 1fr` takes the space left on
+/// the slide (or in its column), so content after it needs a fixed height.
+///
+/// Example: #placeholder[Screenshot: project overview page]
+/// With options: #placeholder(height: 6cm)[Forest plot of the main effects]
+#let placeholder(width: 100%, height: 1fr, body) = block(
+  width: width,
+  height: height,
+  inset: 0.5em,
+  fill: placeholder-fill,
+  stroke: placeholder-stroke,
+  align(center + horizon, text(fill: font-color-footnote, body)),
+)
+
+// -------------------------------------------------------------------
+// Inline Text Helpers
+// -------------------------------------------------------------------
+
+/// Right arrow for menu paths and "leads to": `_File_ #to _Save_`.
+/// Typst markup has no `->` shorthand outside math.
+#let to = sym.arrow.r
+
+// 0.8em is Typst's own raw size, which `code-inline-scale` multiplies.
+#let _mono(self: none, body) = text(
+  font: self.store.at("code-font", default: font-family-code),
+  size: self.store.at("code-inline-scale", default: font-scale-code-inline)
+    * 0.8em,
+  body,
+)
+
+/// Monospace text that, unlike backtick `raw`, still takes markup (links,
+/// emphasis). Uses the theme's code font and inline code size.
+/// Example: #mono[README.md]   #link("https://example.org")[#mono[example.org]]
+#let mono(body) = touying-fn-wrapper-raw(_mono, body)
 
 // -------------------------------------------------------------------
 // Miscellaneous Helpers

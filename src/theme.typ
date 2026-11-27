@@ -245,6 +245,8 @@
       logo: effective-logo,
       progress-bar: progress-bar,
       callout-icons: callout-icons,
+      code-font: effective-code-font,
+      code-inline-scale: effective-code-inline-scale,
     ),
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),

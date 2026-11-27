@@ -69,6 +69,20 @@
   #uncover(3)[#blue[All three steps follow #citet(<rothman2008>).]]
 ]
 
+#bips-slide(title: "Sources and Placeholders")[
+  // One grey line at the bottom, entries side by side, no footnote markers.
+  // Written first, so it claims its space before the placeholder fills the rest.
+  #slide-note(prefix: [See also:], citet(<rubin1974>), citet(<rothman2008>))
+  #two-columns[
+    - Several sources share one footnote#footcite(<rubin1974>, <rothman2008>)
+    - Menu paths: _File_ #to _Export_
+    - #mono[analysis.R] in the code font
+  ][
+    // Reserves the space until the figure exists; swap in image(...) then.
+    #placeholder[Directed acyclic graph of the study design]
+  ]
+]
+
 #section-slide("Results")
 
 #bips-slide(title: "Results Table")[
