@@ -327,6 +327,30 @@ theme sets `text.lang` itself in that case, so the two can never disagree:
 #show: bips-theme.with(lang: "en")
 ```
 
+With `lang: auto` the theme also reads the `lang` input, so one source file builds in either language:
+
+```sh
+typst compile --input lang=de slides.typ slides-de.pdf
+```
+
+#### Bilingual slides
+
+`#t[English][German]` shows the text matching the deck language.
+Languages other than German get the English text, like the theme's own strings.
+A missing German text renders the English one highlighted in red, so untranslated passages show up in the PDF.
+
+```typst
+#bips-slide(title: t[Results][Ergebnisse])[
+  - #t[Primary outcome][Primärer Endpunkt]
+  - #t[Not yet translated]
+]
+```
+
+`gallery/bilingual.typ` is a full example, built in both languages by `just all`.
+
+`t` resolves its text in `context`, so a `#pause` inside `t[..]` does not split the slide.
+Put reveals between `t` calls instead.
+
 Every localized string stays overridable per slide:
 
 ```typst

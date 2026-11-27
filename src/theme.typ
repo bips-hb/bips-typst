@@ -31,8 +31,10 @@
   // Title alignment inside the title area box (e.g. left, center, right)
   // Applies to the horizontal alignment of slide titles/subtitles.
   title-align: left,
-  /// Document language. `auto` follows whatever `#set text(lang: ...)` the deck
-  /// sets (or Typst's "en" default). A value here sets `text.lang` itself, so
+  /// Document language. `auto` reads the `lang` CLI input
+  /// (`typst compile --input lang=de`), else follows whatever
+  /// `#set text(lang: ...)` the deck sets (or Typst's "en" default).
+  /// Any other value sets `text.lang` itself, so
   /// the theme's own strings and Typst's built-in ones (figure supplements,
   /// smart quotes, hyphenation, bibliography terms) never disagree.
   lang: auto,
@@ -97,12 +99,18 @@
     sys.inputs.at("handout", default: "false") == "true"
   } else {
     handout
+  }
+  // Language: explicit value wins, then `--input lang=..`, then the deck's text.lang.
+  let effective-lang = if lang == auto {
+    sys.inputs.at("lang", default: auto)
+  } else {
+    lang
   } // Global text and styling configuration
   show: set text(
     font: effective-font,
     size: effective-font-size-base,
     fill: font-color-base,
-    ..if lang == auto { (:) } else { (lang: lang) },
+    ..if effective-lang == auto { (:) } else { (lang: effective-lang) },
   )
   show math.equation: set text(font: effective-math-font) // Heading styles use em-based defaults so they scale proportionally with base-size.
   // Explicit pt overrides take precedence over the em-based defaults.

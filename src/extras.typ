@@ -374,6 +374,20 @@
 /// Example: #mono[README.md]   #link("https://example.org")[#mono[example.org]]
 #let mono(body) = touying-fn-wrapper-raw(_mono, body)
 
+/// Bilingual text: English first, German second, shown per `text.lang` (set
+/// by `bips-theme(lang:)`, `--input lang=..`, or `#set text(lang:)`). A
+/// missing German text renders the English one highlighted, so gaps show up
+/// in the PDF. Languages other than "de" get English, like the theme's chrome.
+/// `#pause` inside `t[..]` does not work: the text is resolved in `context`.
+///
+/// Example: #t[Results][Ergebnisse]
+#let t(en, ..de) = {
+  let de = de.pos().at(0, default: none)
+  context if text.lang != "de" { en } else if de == none {
+    highlight(fill: red.lighten(70%), en)
+  } else { de }
+}
+
 // -------------------------------------------------------------------
 // Miscellaneous Helpers
 // -------------------------------------------------------------------
