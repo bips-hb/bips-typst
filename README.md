@@ -367,6 +367,8 @@ It is off by default. The bar appears only on counted content slides, so title, 
 )
 ```
 
+Footnote text and the separator line above it are grey, so footnotes recede behind the slide content.
+
 ### Text size utilities
 
 ```typst

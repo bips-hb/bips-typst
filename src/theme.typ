@@ -221,7 +221,12 @@
   // it does not compound with Typst's default footnote reduction).
   show footnote.entry: set text(
     size: effective-footnote-scale * effective-font-size-base,
+    fill: font-color-footnote,
   )
+  set footnote.entry(separator: line(
+    length: 30%,
+    stroke: footnote-separator-stroke,
+  ))
   // Use Touying's infrastructure with BIPS customizations. config-info(...)
   // dicts in ..args.pos() flow into self.info natively (read by title-slide);
   // config-store(...) publishes sizes/align/logo into self.store for the slides.
