@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `#t[English][German]`: bilingual text that follows the deck language. A missing German text renders the English one highlighted, so gaps are visible in the PDF.
 - `bips-theme(lang: auto)` now also reads `--input lang=..`, so one source file builds in either language. An explicit `lang:` still takes precedence, and `#set text(lang:)` applies when neither is given.
 - `gallery/bilingual.typ`: one source file built as an English and a German deck. `just all` writes both PDFs, and the online gallery shows both.
+- README: an example Makefile that builds every language of one `slides.typ` both with pauses for presenting and as a handout for sharing.
 
 ### Changed
 

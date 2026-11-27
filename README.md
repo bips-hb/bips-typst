@@ -387,6 +387,50 @@ typst compile --input handout=true slides.typ
 
 Or set it on the theme directly with `bips-theme.with(handout: true)`.
 
+### Building every version with make
+
+Handout mode and the `lang` input are both command-line switches, so one `slides.typ` can produce every version of a deck.
+This Makefile builds each language twice: with pauses for presenting, and as a handout for sharing afterwards.
+Leave `handout` and `lang` unset in `bips-theme()` so the inputs decide.
+
+```make
+# Builds slides.typ once per language, each with pauses (for presenting)
+# and as a handout without them (for sharing afterwards).
+DECK  := slides
+LANGS := en de
+# Extra typst flags, e.g. TYPSTFLAGS="--font-path fonts"
+TYPSTFLAGS ?=
+# Anything else the deck reads, so editing it triggers a rebuild
+DEPS  := $(DECK).typ $(wildcard *.bib img/*)
+
+HANDOUT := $(LANGS:%=$(DECK)-%.pdf)
+PRESENT := $(LANGS:%=$(DECK)-%-present.pdf)
+
+.PHONY: all handout present clean
+all: handout present
+
+handout: $(HANDOUT)
+present: $(PRESENT)
+
+# Static pattern rules: "-en-present.pdf" would otherwise also match "-%.pdf"
+$(HANDOUT): $(DECK)-%.pdf: $(DEPS)
+	typst compile $(TYPSTFLAGS) --input lang=$* --input handout=true $< $@
+
+$(PRESENT): $(DECK)-%-present.pdf: $(DEPS)
+	typst compile $(TYPSTFLAGS) --input lang=$* $< $@
+
+# Live preview of one language, e.g. `make watch-de`
+watch-%:
+	typst watch $(TYPSTFLAGS) --input lang=$* $(DECK).typ $(DECK)-$*-present.pdf
+
+clean:
+	rm -f $(HANDOUT) $(PRESENT)
+```
+
+`make` builds `slides-en.pdf`, `slides-de.pdf`, `slides-en-present.pdf` and `slides-de-present.pdf`.
+For a single-language deck, set `LANGS := en`, or drop the `lang` input altogether.
+Recipe lines must be indented with a tab, not spaces.
+
 ## Global Customization
 
 ### Logo
