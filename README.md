@@ -245,8 +245,9 @@ Items are content, or `(label, url)` pairs that become links, with `base` prepen
 )
 ```
 
-The note floats to the bottom of the content area, above any footnotes.
-Write it first in the slide body and outside any column: a float only claims space that is still free, so placed after a slide-filling `#placeholder` it moves to a new page.
+The note sits in the bottom page margin, below any footnotes, and takes no space from the slide content.
+It can go anywhere in the slide body, columns included.
+Keep it to one line, since a second one runs into the page edge.
 
 ### Placeholders
 

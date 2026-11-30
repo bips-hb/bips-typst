@@ -142,6 +142,9 @@
 #let font-color-footnote = luma(110)
 #let footnote-separator-stroke = 0.5pt + luma(160)
 
+// Distance from the content area's bottom edge down to slide-note's top
+#let slide-note-gap = 0.25em
+
 // Placeholder box for figures not yet available
 #let placeholder-fill = luma(245)
 #let placeholder-stroke = (paint: luma(160), dash: "dashed")

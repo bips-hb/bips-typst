@@ -70,8 +70,7 @@
 ]
 
 #bips-slide(title: "Sources and Placeholders")[
-  // One grey line at the bottom, entries side by side, no footnote markers.
-  // Written first, so it claims its space before the placeholder fills the rest.
+  // One grey line in the bottom margin, entries side by side, no footnote markers.
   #slide-note(prefix: [See also:], citet(<rubin1974>), citet(<rothman2008>))
   #two-columns[
     - Several sources share one footnote#footcite(<rubin1974>, <rothman2008>)

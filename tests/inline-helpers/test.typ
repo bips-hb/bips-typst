@@ -32,3 +32,24 @@
 #bips-slide(title: "Slide note without prefix")[
   #slide-note[Only one entry]
 ]
+
+// The note takes no space: a full-height block beside it stays on one page.
+#bips-slide(title: "Slide note beside a full-height block")[
+  #slide-note[Note]
+  #two-columns[
+    - Left
+  ][
+    #block(height: 100%, width: 100%, fill: luma(230))
+  ]
+]
+
+#bips-slide(title: "Slide note mid-slide, in a column, with pause")[
+  Before
+  #pause
+  #two-columns[
+    #slide-note[Placed in a column, still at the page bottom]
+    After
+  ][
+    #mono[right]
+  ]
+]

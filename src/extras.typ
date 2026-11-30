@@ -317,9 +317,9 @@
 /// Items are content, or `(label, url)` pairs turned into links; `base` is
 /// prepended to every pair's url.
 ///
-/// It floats to the bottom of the content area, above any footnotes. Write it
-/// first in the slide body, outside any column: a float only claims space not
-/// yet taken, so after a slide-filling `placeholder` it moves to a new page.
+/// It sits in the bottom page margin, below any footnotes, and takes no space
+/// from the slide content, so it can go anywhere in the body, columns included.
+/// Keep it to one line: a second one runs into the page edge.
 ///
 /// Example: #slide-note(citet(<a>), citet(<b>))
 /// With links: #slide-note(prefix: [Docs:], base: "https://docs.gitlab.com/",
@@ -331,10 +331,23 @@
       let (label, url) = it
       link(base + url, label)
     } else { it })
-  place(bottom + left, float: true, clearance: 0.6em, text(
-    size: font-em-small * 1em,
-    fill: font-color-footnote,
-  )[#if prefix != none [#prefix ]#entries.join(sep)])
+  let note = text(size: font-em-small * 1em, fill: font-color-footnote)[
+    #if prefix != none [#prefix ]#entries.join(sep)
+  ]
+  // Anchored to the page, not the enclosing region: a column or the footnote
+  // area would otherwise move it, and a float would take space from content.
+  context {
+    let pos = here().position()
+    let m = page.margin
+    let resolve(side, full) = side.ratio * full + side.length
+    // No vertical alignment: place at the current flow position, pos.y.
+    place(
+      left,
+      dx: resolve(m.left, page.width) - pos.x,
+      dy: page.height - resolve(m.bottom, page.height) - pos.y + slide-note-gap,
+      note,
+    )
+  }
 }
 
 /// Reserved space for an image or figure that is not available yet: a dashed
