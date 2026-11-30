@@ -142,6 +142,9 @@ lives in `src/`.
   (`bips-slide`, `empty-slide`) and special slides (`title-slide`,
   `section-slide`, `outline-slide`, `thanks-slide`, `bibliography-slide`).
 - **`src/extras.typ`** — public layout and color utilities.
+- **`src/text-helpers.typ`** — opt-in helpers with short names (`t`, `to`,
+  `mono`). `bypst.typ` exports the module itself, not its contents, so users
+  import it with `#import text-helpers: *`.
 - **`logo.png`** (root) — bundled placeholder logo, shipped in the package.
 - **`bips-logo.png`** (root) — the real institutional logo, excluded from the
   published package via `typst.toml`.

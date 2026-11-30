@@ -12,6 +12,8 @@
 // Run: typst compile --root . gallery/complete.typ
 
 #import "../bypst.typ": *
+// [BIPS] t, to and mono are opt-in, since their short names could clash.
+#import text-helpers: *
 
 // [BIPS] Apply the BIPS theme with default settings.
 // Optional overrides: base-size, slide-title-size, heading-*-size, etc.

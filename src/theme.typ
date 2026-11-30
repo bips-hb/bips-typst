@@ -225,6 +225,11 @@
   show raw.where(block: false): set text(
     size: effective-code-inline-scale * 1em,
   )
+  // #mono: inline-code look without raw. 0.8em is Typst's own raw size.
+  show <bypst-mono>: set text(
+    font: effective-code-font,
+    size: effective-code-inline-scale * 0.8em,
+  )
   // Footnote entry text scaled relative to the base size (absolute length, so
   // it does not compound with Typst's default footnote reduction).
   show footnote.entry: set text(
@@ -253,8 +258,6 @@
       logo: effective-logo,
       progress-bar: progress-bar,
       callout-icons: callout-icons,
-      code-font: effective-code-font,
-      code-inline-scale: effective-code-inline-scale,
     ),
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),

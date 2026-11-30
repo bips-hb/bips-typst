@@ -12,6 +12,8 @@
 // deck.
 
 #import "../bypst.typ": *
+// [BIPS] t, to and mono are opt-in, since their short names could clash.
+#import text-helpers: *
 
 #show: bips-theme.with(
   // [BIPS] `t` works anywhere content goes, including the document info.
@@ -37,6 +39,7 @@
 
   - #t[Titles, list items and table cells are all content, so `t` fits anywhere][Titel, Listenpunkte und Tabellenzellen sind Inhalt, `t` passt also überall]
   - #t[Languages other than German get the English text][Andere Sprachen als Deutsch erhalten den englischen Text]
+  - #t[Markup inside works as usual: _File_ #to #mono[slides.typ]][Markup darin funktioniert wie gewohnt: _Datei_ #to #mono[slides.typ]]
 ]
 
 #bips-slide(title: t[Choosing the Language][Die Sprache wählen])[
@@ -63,8 +66,8 @@
 ]
 
 #bips-slide(title: t[Reveals][Schrittweise Aufdecken])[
-  // [Touying] `t` resolves its text in `context`, which hides a `#pause` inside
-  // it. Put reveals between `t` calls instead.
+  // [Touying] Without `--input lang=..`, `t` resolves its text in `context`,
+  // which hides a `#pause` inside it. Reveals between `t` calls always work.
   - #t[First point][Erster Punkt]
   #pause
   - #t[Second point, revealed on click][Zweiter Punkt, per Klick aufgedeckt]

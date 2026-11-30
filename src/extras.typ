@@ -367,41 +367,6 @@
 )
 
 // -------------------------------------------------------------------
-// Inline Text Helpers
-// -------------------------------------------------------------------
-
-/// Right arrow for menu paths and "leads to": `_File_ #to _Save_`.
-/// Typst markup has no `->` shorthand outside math.
-#let to = sym.arrow.r
-
-// 0.8em is Typst's own raw size, which `code-inline-scale` multiplies.
-#let _mono(self: none, body) = text(
-  font: self.store.at("code-font", default: font-family-code),
-  size: self.store.at("code-inline-scale", default: font-scale-code-inline)
-    * 0.8em,
-  body,
-)
-
-/// Monospace text that, unlike backtick `raw`, still takes markup (links,
-/// emphasis). Uses the theme's code font and inline code size.
-/// Example: #mono[README.md]   #link("https://example.org")[#mono[example.org]]
-#let mono(body) = touying-fn-wrapper-raw(_mono, body)
-
-/// Bilingual text: English first, German second, shown per `text.lang` (set
-/// by `bips-theme(lang:)`, `--input lang=..`, or `#set text(lang:)`). A
-/// missing German text renders the English one highlighted, so gaps show up
-/// in the PDF. Languages other than "de" get English, like the theme's chrome.
-/// `#pause` inside `t[..]` does not work: the text is resolved in `context`.
-///
-/// Example: #t[Results][Ergebnisse]
-#let t(en, ..de) = {
-  let de = de.pos().at(0, default: none)
-  context if text.lang != "de" { en } else if de == none {
-    highlight(fill: red.lighten(70%), en)
-  } else { de }
-}
-
-// -------------------------------------------------------------------
 // Miscellaneous Helpers
 // -------------------------------------------------------------------
 

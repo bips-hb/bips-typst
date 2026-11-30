@@ -1,5 +1,6 @@
 // Test: to, mono, placeholder, slide-note
 #import "/bypst.typ": *
+#import text-helpers: *
 #show: bips-theme.with(code-font: "DejaVu Sans Mono", code-inline-scale: 1.25)
 
 #assert.eq(to, sym.arrow.r)

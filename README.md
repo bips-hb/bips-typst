@@ -266,12 +266,26 @@ Swap the call for `image(...)` once the file exists.
 
 The default `height: 1fr` takes the space left on the slide, or in its column, so content written after it needs a fixed `height`.
 
-### Inline text helpers
+### Text helpers
+
+`t`, `to` and `mono` have short names that could clash with a deck's own, so they come with a second import:
 
 ```typst
+#import "@preview/bypst:0.7.0": *
+#import text-helpers: *              // or pick some: text-helpers: to, mono
+
 _File_ #to _Export_                  // → for menu paths; markup has no -> outside math
-#mono[README.md]                     // monospace in the code font, sized like `raw`
+#mono[README.md]                     // monospace in the code font, sized like inline `raw`
 #link("https://example.org")[#mono[example.org]]   // unlike backticks, takes markup
+```
+
+`#t[English][German]` is described under [Bilingual slides](#bilingual-slides).
+
+`mono` text carries the label `<bypst-mono>`, which the theme styles the way it styles `*strong*`.
+Restyle it with a show rule of your own:
+
+```typst
+#show <bypst-mono>: set text(fill: luma(80))
 ```
 
 ### Compact list spacing
@@ -337,6 +351,7 @@ typst compile --input lang=de slides.typ slides-de.pdf
 #### Bilingual slides
 
 `#t[English][German]` shows the text matching the deck language.
+It is one of the opt-in [text helpers](#text-helpers), so it needs `#import text-helpers: t`.
 Languages other than German get the English text, like the theme's own strings.
 A missing German text renders the English one highlighted in red, so untranslated passages show up in the PDF.
 
@@ -349,8 +364,10 @@ A missing German text renders the English one highlighted in red, so untranslate
 
 `gallery/bilingual.typ` is a full example, built in both languages by `just all`.
 
-`t` resolves its text in `context`, so a `#pause` inside `t[..]` does not split the slide.
-Put reveals between `t` calls instead.
+With `--input lang=..`, `t` picks its text before layout, so `#pause` and `#callout` work inside it and a `t[..]` title also becomes the PDF title.
+Without the input, `t` follows the language set by `bips-theme(lang:)` or `#set text(lang:)` and resolves its text in `context`.
+There a `#pause` inside `t[..]` does not split the slide, `#callout` inside it fails, and the PDF title stays empty, so put reveals between `t` calls.
+Set the language in the file or on the command line, not both: `t` follows the input, the theme's own strings follow `bips-theme(lang:)`.
 
 Every localized string stays overridable per slide:
 

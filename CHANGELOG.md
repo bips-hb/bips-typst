@@ -7,12 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `#outline-slide()` — an agenda listing every section slide in BIPS blue, each with the number of its first slide and linked to it. Entries are sized to fill the slide: five fill it, fewer keep that size, more shrink to 0.7× body text. Its title is localized ("Outline" / "Gliederung").
-- `#slide-note()`: one small grey line at the slide bottom for sources or further reading, with entries side by side and no footnote markers in the text. `(label, url)` pairs become links, with an optional `base` url and `prefix`.
+- `#slide-note()`: one small grey line in the bottom page margin for sources or further reading, with entries side by side and no footnote markers in the text. It takes no space from the slide content and stays below any footnotes. `(label, url)` pairs become links, with an optional `base` url and `prefix`.
 - `#placeholder[]`: a dashed grey box that reserves space for an image not made yet, labelled with what goes there. By default it fills the space left on the slide or in its column.
-- `#mono[]`: monospace text in the theme's code font at inline-code size that, unlike backtick `raw`, still takes markup such as links and emphasis.
+- `text-helpers` module with `#mono[]`, `#to` and `#t[]`, imported separately (`#import text-helpers: *`) so their short names stay out of a deck's namespace unless asked for.
+- `#mono[]`: monospace text in the theme's code font at inline-code size that, unlike backtick `raw`, still takes markup such as links and emphasis. Restyle it with `#show <bypst-mono>: set text(..)`.
 - `#to`: a right arrow (→) for menu paths. Typst markup has no `->` shorthand outside math.
 - `#footcite()` takes several labels and puts them in one footnote behind one marker, separated by `sep` (default `"; "`).
-- `#t[English][German]`: bilingual text that follows the deck language. A missing German text renders the English one highlighted, so gaps are visible in the PDF.
+- `#t[English][German]`: bilingual text that follows the deck language. A missing German text renders the English one highlighted, so gaps are visible in the PDF. With `--input lang=..` it picks its text before layout, so `#pause` and `#callout` work inside it and a `t[..]` title reaches the PDF metadata.
 - `bips-theme(lang: auto)` now also reads `--input lang=..`, so one source file builds in either language. An explicit `lang:` still takes precedence, and `#set text(lang:)` applies when neither is given.
 - `gallery/bilingual.typ`: one source file built as an English and a German deck. `just all` writes both PDFs, and the online gallery shows both.
 - README: an example Makefile that builds every language of one `slides.typ` both with pauses for presenting and as a handout for sharing.
