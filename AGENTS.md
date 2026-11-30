@@ -134,23 +134,27 @@ lives in `src/`.
   spacing). No dependencies.
 - **`src/helpers.typ`** — internal plumbing: page number, gradient divider,
   `_title-area` (shrink-to-fit), `bips-background`, `_aligned`,
-  `_slide-overrides`, and the `small`/`tiny`/`large`/`huge` text helpers
-  (em-relative, so they scale with `base-size`). References the bundled logo as
+  `_slide-overrides`. References the bundled logo as
   `image("/logo.png")` — package-root absolute, so it resolves from anywhere
   under `src/`.
 - **`src/slides.typ`** — all slide types: `base-slide` plus the presets
   (`bips-slide`, `empty-slide`) and special slides (`title-slide`,
   `section-slide`, `outline-slide`, `thanks-slide`, `bibliography-slide`).
 - **`src/extras.typ`** — public layout and color utilities.
-- **`src/text-helpers.typ`** — opt-in helpers with short names (`t`, `to`,
-  `mono`). `bypst.typ` exports the module itself, not its contents, so users
-  import it with `#import text-helpers: *`.
+- **`src/text-helpers.typ`** — opt-in helpers with short names: the
+  `small`/`tiny`/`large`/`huge` sizes (em-relative, so they scale with
+  `base-size`), `t`, `to` and `mono`. `bypst.typ` exports the module itself,
+  not its contents, so users import it with `#import text-helpers: *`. Names
+  that could shadow a deck's own or Typst's (`blue`) belong here or get a
+  longer name (`blue-text`), never into the main export.
 - **`logo.png`** (root) — bundled placeholder logo, shipped in the package.
 - **`bips-logo.png`** (root) — the real institutional logo, excluded from the
   published package via `typst.toml`.
 
 Dependency DAG, all under `src/`: `config` → `helpers` → `slides`;
-`extras` → `config`; `theme` imports all and adds `bips-theme()`. No cycles.
+`extras` → `config`; `text-helpers` → `config` (exported as a module by
+`bypst.typ`, not via `theme`); `theme` imports the rest and adds `bips-theme()`.
+No cycles.
 Submodules use *named* Touying imports, so they do not re-export Touying's own
 `title-slide`/`empty-slide` and import order in `theme.typ` does not matter.
 

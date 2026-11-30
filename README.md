@@ -166,8 +166,11 @@ The slide itself is uncounted, so adding it does not change any slide number.
 ### Color helpers
 
 ```typst
-#blue[text]  #orange[text]  #green[text]  #gray[text]  #logo-blue[text]
+#blue-text[text]  #orange-text[text]  #green-text[text]  #gray-text[text]  #logo-blue-text[text]
+#rect(fill: bips-blue)    // the colors themselves: bips-blue, bips-orange, bips-green, bips-text-gray, bips-logo-blue
 ```
+
+The `-text` suffix keeps Typst's own `blue`, `orange`, `green` and `gray` colors usable.
 
 ### Callout boxes
 
@@ -268,7 +271,7 @@ The default `height: 1fr` takes the space left on the slide, or in its column, s
 
 ### Text helpers
 
-`t`, `to` and `mono` have short names that could clash with a deck's own, so they come with a second import:
+`t`, `to`, `mono` and the [size helpers](#text-size-utilities) `small`, `tiny`, `large` and `huge` have short names that could clash with a deck's own, so they come with a second import:
 
 ```typst
 #import "@preview/bypst:0.7.0": *
@@ -504,6 +507,8 @@ It is off by default. The bar appears only on counted content slides, so title, 
 Footnote text and the separator line above it are grey, so footnotes recede behind the slide content.
 
 ### Text size utilities
+
+The size helpers are [text helpers](#text-helpers) and need `#import text-helpers: *` (or `: small, tiny`).
 
 ```typst
 #huge[Largest text for emphasis]

@@ -8,6 +8,7 @@
 // Run: typst compile --root . gallery/dataviz.typ
 
 #import "../bypst.typ": *
+#import text-helpers: small
 #import "@preview/gribouille:0.7.0": *
 
 // [Touying] Presentation info declared once via config-info(): sets the PDF

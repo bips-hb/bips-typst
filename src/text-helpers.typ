@@ -1,8 +1,30 @@
 // ===================================================================
 // BYPST — TEXT HELPERS (opt-in)
 // Short names that could clash with a deck's own, so they are not part of
-// the main export: #import text-helpers: *
+// the main export: #import text-helpers: * (or: small, t, ...)
 // ===================================================================
+
+#import "config.typ": font-em-huge, font-em-large, font-em-small, font-em-tiny
+
+// -------------------------------------------------------------------
+// Text Sizes
+// -------------------------------------------------------------------
+
+/// Render content at a smaller size (em-relative, scales with surrounding text)
+#let small(body) = text(size: font-em-small * 1em)[#body]
+
+/// Render content at the smallest size (em-relative)
+#let tiny(body) = text(size: font-em-tiny * 1em)[#body]
+
+/// Render content at a larger size (em-relative)
+#let large(body) = text(size: font-em-large * 1em)[#body]
+
+/// Render content at the largest size (em-relative)
+#let huge(body) = text(size: font-em-huge * 1em)[#body]
+
+// -------------------------------------------------------------------
+// Inline Text
+// -------------------------------------------------------------------
 
 /// Right arrow for menu paths and "leads to": `_File_ #to _Save_`.
 /// Typst markup has no `->` shorthand outside math.

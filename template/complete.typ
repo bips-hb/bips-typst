@@ -68,7 +68,7 @@
   #pause
   + Choose the estimator
 
-  #uncover(3)[#blue[All three steps follow #citet(<rothman2008>).]]
+  #uncover(3)[#blue-text[All three steps follow #citet(<rothman2008>).]]
 ]
 
 #bips-slide(title: "Sources and Placeholders")[
@@ -104,9 +104,9 @@
   The wider pane carries the main argument.
 
   #two-columns[
-    #orange[Nested left column]
+    #orange-text[Nested left column]
   ][
-    #green[Nested right column]
+    #green-text[Nested right column]
   ]
 
   #small[Smaller text]#footnote[Footnotes collect at the bottom of the slide.] and #tiny[fine print].
@@ -117,7 +117,7 @@
 ]
 
 #empty-slide(content-align: center + horizon)[
-  #huge[#blue[An empty slide for a single statement]]
+  #huge[#blue-text[An empty slide for a single statement]]
 ]
 
 #bibliography-slide(bib: read("references.bib"))

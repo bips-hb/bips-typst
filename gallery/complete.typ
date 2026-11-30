@@ -127,7 +127,7 @@
 // [BIPS] Content slide with title only (no subtitle) — renders slightly larger.
 #bips-slide(title: "Color Utilities & Headings")[
   // [BIPS] Color helper functions for inline coloring:
-  #blue[`#blue[]`], #orange[`#orange[]`], #green[`#green[]`], #gray[`#gray[]`], #logo-blue[`#logo-blue[]`]
+  #blue-text[`#blue-text[]`], #orange-text[`#orange-text[]`], #green-text[`#green-text[]`], #gray-text[`#gray-text[]`], #logo-blue-text[`#logo-blue-text[]`]
   // [Typst] These demo headings are excluded from the agenda/outline() with a
   // scoped `set heading(outlined: false)` so they don't pollute the table of
   // contents (they only exist here to show heading styling).
@@ -166,11 +166,11 @@
 
   // [BIPS] `three-columns[][][]` — three equal columns
   #three-columns[
-    #blue[Column A]
+    #blue-text[Column A]
   ][
-    #orange[Column B]
+    #orange-text[Column B]
   ][
-    #green[Column C]
+    #green-text[Column C]
   ]
 ]
 

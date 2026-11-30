@@ -178,18 +178,6 @@
 /// file's location under src/.
 #let default-logo = image("/logo.png")
 
-/// Render content at a smaller size (em-relative, scales with surrounding text)
-#let small(body) = text(size: font-em-small * 1em)[#body]
-
-/// Render content at the smallest size (em-relative)
-#let tiny(body) = text(size: font-em-tiny * 1em)[#body]
-
-/// Render content at a larger size (em-relative)
-#let large(body) = text(size: font-em-large * 1em)[#body]
-
-/// Render content at the largest size (em-relative)
-#let huge(body) = text(size: font-em-huge * 1em)[#body]
-
 // ===================================================================
 // BACKGROUND UTILITY FUNCTIONS
 // ===================================================================

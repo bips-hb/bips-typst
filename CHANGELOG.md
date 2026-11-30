@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `#outline-slide()` — an agenda listing every section slide in BIPS blue, each with the number of its first slide and linked to it. Entries are sized to fill the slide: five fill it, fewer keep that size, more shrink to 0.7× body text. Its title is localized ("Outline" / "Gliederung").
 - `#slide-note()`: one small grey line in the bottom page margin for sources or further reading, with entries side by side and no footnote markers in the text. It takes no space from the slide content and stays below any footnotes. `(label, url)` pairs become links, with an optional `base` url and `prefix`.
 - `#placeholder[]`: a dashed grey box that reserves space for an image not made yet, labelled with what goes there. By default it fills the space left on the slide or in its column.
-- `text-helpers` module with `#mono[]`, `#to` and `#t[]`, imported separately (`#import text-helpers: *`) so their short names stay out of a deck's namespace unless asked for.
+- `text-helpers` module with `#mono[]`, `#to`, `#t[]` and the size helpers, imported separately (`#import text-helpers: *`) so their short names stay out of a deck's namespace unless asked for.
 - `#mono[]`: monospace text in the theme's code font at inline-code size that, unlike backtick `raw`, still takes markup such as links and emphasis. Restyle it with `#show <bypst-mono>: set text(..)`.
 - `#to`: a right arrow (→) for menu paths. Typst markup has no `->` shorthand outside math.
 - `#footcite()` takes several labels and puts them in one footnote behind one marker, separated by `sep` (default `"; "`).
@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Footnote text and the footnote separator line are grey instead of body-text colour, so footnotes recede behind the slide content.
+- **Breaking:** the color helpers are now `#blue-text[]`, `#orange-text[]`, `#green-text[]`, `#gray-text[]` and `#logo-blue-text[]`. The old names shadowed Typst's own `blue`, `orange`, `green` and `gray`, so `#rect(fill: blue)` failed in any deck that imported bypst with `*`. Rename the calls, e.g. `#blue[..]` to `#blue-text[..]`.
+- **Breaking:** `#small[]`, `#tiny[]`, `#large[]` and `#huge[]` moved to the `text-helpers` module. Add `#import text-helpers: *` (or `: small, tiny, large, huge`) below the bypst import.
 
 ## [0.6.0] - October 2026
 

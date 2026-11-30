@@ -12,24 +12,24 @@
 // -------------------------------------------------------------------
 
 /// Apply BIPS blue color to text
-/// Example: #blue[This text is blue]
-#let blue(content) = text(fill: bips-blue)[#content]
+/// Example: #blue-text[This text is blue]
+#let blue-text(content) = text(fill: bips-blue)[#content]
 
 /// Apply BIPS logo blue color to text
-/// Example: #logo-blue[This text is the same shade of blue as the BIPS logo]
-#let logo-blue(content) = text(fill: bips-logo-blue)[#content]
+/// Example: #logo-blue-text[This text is the same shade of blue as the BIPS logo]
+#let logo-blue-text(content) = text(fill: bips-logo-blue)[#content]
 
 /// Apply BIPS orange color to text
-/// Example: #orange[This text is orange]
-#let orange(content) = text(fill: bips-orange)[#content]
+/// Example: #orange-text[This text is orange]
+#let orange-text(content) = text(fill: bips-orange)[#content]
 
 /// Apply BIPS green color to text
-/// Example: #green[This text is green]
-#let green(content) = text(fill: bips-green)[#content]
+/// Example: #green-text[This text is green]
+#let green-text(content) = text(fill: bips-green)[#content]
 
 /// Apply gray color to text
-/// Example: #gray[This text is gray]
-#let gray(content) = text(fill: bips-text-gray)[#content]
+/// Example: #gray-text[This text is gray]
+#let gray-text(content) = text(fill: bips-text-gray)[#content]
 
 // -------------------------------------------------------------------
 // Author Affiliation Helper
