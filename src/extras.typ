@@ -318,8 +318,10 @@
 /// prepended to every pair's url.
 ///
 /// It sits in the bottom page margin, below any footnotes, and takes no space
-/// from the slide content, so it can go anywhere in the body, columns included.
-/// Keep it to one line: a second one runs into the page edge.
+/// from the slide content. Write it on a line of its own, in the body or a
+/// column: inline it splits the paragraph or sits lower, and it takes the
+/// size of surrounding resized text. Keep it to one line: a second one runs
+/// into the page edge.
 ///
 /// Example: #slide-note(citet(<a>), citet(<b>))
 /// With links: #slide-note(prefix: [Docs:], base: "https://docs.gitlab.com/",

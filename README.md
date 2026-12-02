@@ -249,8 +249,9 @@ Items are content, or `(label, url)` pairs that become links, with `base` prepen
 ```
 
 The note sits in the bottom page margin, below any footnotes, and takes no space from the slide content.
-It can go anywhere in the slide body, columns included.
-Keep it to one line, since a second one runs into the page edge.
+Write it on a line of its own, in the slide body or in a column.
+Inside a paragraph it splits the paragraph, inline in a list item it sits slightly lower than on other slides, and inside resized text it takes that size.
+Keep the note itself to one line, since a second one runs into the page edge.
 
 ### Placeholders
 
