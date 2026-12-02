@@ -54,3 +54,17 @@
     #mono[right]
   ]
 ]
+
+// A page margin given as one length or auto, not per side
+#bips-slide(
+  title: "Slide note, single margin",
+  config: config-page(margin: 2cm),
+)[
+  #slide-note[Note]
+]
+#bips-slide(
+  title: "Slide note, auto margin",
+  config: config-page(margin: auto),
+)[
+  #slide-note[Note]
+]

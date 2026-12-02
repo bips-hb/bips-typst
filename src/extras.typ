@@ -338,13 +338,22 @@
   // area would otherwise move it, and a float would take space from content.
   context {
     let pos = here().position()
+    // page.margin is a dict of sides, one relative length, or auto.
     let m = page.margin
-    let resolve(side, full) = side.ratio * full + side.length
+    let resolve(key, full) = {
+      let side = if type(m) == dictionary { m.at(key, default: auto) } else {
+        m
+      }
+      // Typst's auto margin: 2.5/21 of the shorter page side
+      if side == auto { 2.5 / 21 * calc.min(page.width, page.height) } else {
+        side.ratio * full + side.length
+      }
+    }
     // No vertical alignment: place at the current flow position, pos.y.
     place(
       left,
-      dx: resolve(m.left, page.width) - pos.x,
-      dy: page.height - resolve(m.bottom, page.height) - pos.y + slide-note-gap,
+      dx: resolve("left", page.width) - pos.x,
+      dy: page.height - resolve("bottom", page.height) - pos.y + slide-note-gap,
       note,
     )
   }
