@@ -307,10 +307,12 @@
 // Useful for transparent graphics or logos where the line would be
 // distracting. Logo and page number stay on; the counter keeps running.
 // (For a truly chrome-free full-bleed image, use `empty-slide` — see below.)
-#bips-slide(title: "Hidden Divider Line", show-line: false)[
-  #align(center + horizon)[
-    #image("/logo.png", height: 70%)
-  ]
+#bips-slide(
+  title: "Hidden Divider Line",
+  show-line: false,
+  content-align: center + horizon,
+)[
+  #image("/logo.png", height: 70%)
 ]
 
 // [BIPS] Tables and math — styled automatically by the theme.
@@ -531,8 +533,13 @@
 // `page-number: false` hides the number that the edge-to-edge image would
 // otherwise cover. `show-logo: false` keeps it truly full-frame. `count` and
 // `page-number` are independent toggles, so any combination is possible.
-#empty-slide(count: true, page-number: false, show-logo: false)[
-  #align(center + horizon)[#image("/logo.png", height: 90%)]
+#empty-slide(
+  count: true,
+  page-number: false,
+  show-logo: false,
+  content-align: center + horizon,
+)[
+  #image("/logo.png", height: 90%)
 ]
 
 // [BIPS] Thanks/contact slide with QR code.
