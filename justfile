@@ -46,6 +46,15 @@ all:
     fi
     echo ""
 
+    # Bilingual deck: the loop above built the English PDF, add the German one.
+    echo "🌐 Bilingual deck: German build..."
+    if typst compile --root . --input lang=de gallery/bilingual.typ gallery/bilingual-de.pdf; then
+        echo "   ✅ gallery/bilingual-de.pdf"
+    else
+        echo "   ❌ German build failed"; ((failed++))
+    fi
+    echo ""
+
     total_end=$(gdate +%s%3N 2>/dev/null || date +%s%3N)
     total_duration=$((total_end - total_start))
     
@@ -115,6 +124,14 @@ compile-check:
             rc=1
         fi
     done
+    # The bilingual deck's German build takes a code path the default build skips.
+    if typst compile --root . --input lang=de gallery/bilingual.typ "$out/out.pdf" >/dev/null 2>/tmp/typst-compile-err; then
+        printf '  ✅ %s\n' "gallery/bilingual.typ (lang=de)"
+    else
+        printf '  ❌ %s\n' "gallery/bilingual.typ (lang=de)"
+        grep '^error' /tmp/typst-compile-err | head -3
+        rc=1
+    fi
     # Templates import the published package; point them at the working tree.
     for f in template/*.typ; do
         if sed 's|@preview/bypst:[0-9.]*|/bypst.typ|; s|read("|read("/template/|' "$f" \

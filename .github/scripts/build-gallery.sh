@@ -17,10 +17,15 @@ for src in gallery/*.typ; do
   pdftoppm -png -singlefile -r 150 "_site/${name}.pdf" "_site/${name}"
 done
 
+# The bilingual deck also gets its German build
+typst compile --root . "${font_args[@]}" --input lang=de gallery/bilingual.typ _site/bilingual-de.pdf
+pdftoppm -png -singlefile -r 150 _site/bilingual-de.pdf _site/bilingual-de
+
 # Collect demo names for the HTML page
 demos=()
 for src in gallery/*.typ; do
   demos+=("$(basename "$src" .typ)")
+  [ "$(basename "$src")" = bilingual.typ ] && demos+=(bilingual-de)
 done
 
 # Generate index.html

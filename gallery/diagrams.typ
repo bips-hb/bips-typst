@@ -10,6 +10,7 @@
 // Run: typst compile --root . gallery/diagrams.typ
 
 #import "../bypst.typ": *
+#import text-helpers: small
 #import "@preview/cetz:0.5.2"
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 

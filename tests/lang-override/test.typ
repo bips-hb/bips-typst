@@ -15,4 +15,4 @@
   #figure(caption: [Caption], rect(width: 3cm, height: 1cm))
 ]
 
-#thanks-slide(contact-author: "Max Mustermann")
+#thanks-slide(contact-author: "Max Exampleface")

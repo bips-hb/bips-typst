@@ -1,5 +1,6 @@
 // Test: text size utilities and helpers
 #import "/bypst.typ": *
+#import text-helpers: *
 #show: bips-theme
 #title-slide(title: "Test")
 
@@ -30,5 +31,5 @@
 
 // Color helpers
 #bips-slide(title: "Color Utilities")[
-  #blue[Blue] #orange[Orange] #green[Green] #gray[Gray]
+  #blue-text[Blue] #orange-text[Orange] #green-text[Green] #gray-text[Gray]
 ]
