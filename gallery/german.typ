@@ -14,7 +14,7 @@
 #title-slide(
   title: "Deutschsprachiger Foliensatz",
   subtitle: "Lokalisierung in bypst",
-  author: "Erika Mustermann",
+  author: "Erika Exampleface",
   date: "5. September 2026",
 )
 
@@ -62,6 +62,6 @@
 // [BIPS] Danksagung, Überschrift "Kontakt" und Anschrift kommen auf Deutsch.
 // Jeder Wert lässt sich einzeln überschreiben, etwa für eine Außenstelle.
 #thanks-slide(
-  contact-author: "Erika Mustermann",
+  contact-author: "Erika Exampleface",
   email: "mustermann@leibniz-bips.de",
 )

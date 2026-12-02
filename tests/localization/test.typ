@@ -4,7 +4,7 @@
 #show: bips-theme
 
 // institution defaults to the German name via config-info
-#title-slide(title: "Deutscher Foliensatz", author: "Max Mustermann")
+#title-slide(title: "Deutscher Foliensatz", author: "Max Exampleface")
 
 // title: auto resolves to "Gliederung"
 #outline-slide()
@@ -13,7 +13,7 @@
 #bibliography-slide[Keine Einträge.]
 
 // thanks-text / contact-title / institution / address all resolve to German
-#thanks-slide(contact-author: "Max Mustermann", email: "max@leibniz-bips.de")
+#thanks-slide(contact-author: "Max Exampleface", email: "max@leibniz-bips.de")
 
 // ...and every one of them stays overridable, e.g. for a satellite office
 #thanks-slide(

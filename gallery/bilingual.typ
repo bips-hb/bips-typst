@@ -20,7 +20,7 @@
   config-info(
     title: t[One Source, Two Languages][Eine Quelle, zwei Sprachen],
     subtitle: t[Bilingual slides with bypst][Zweisprachige Folien mit bypst],
-    author: "Erika Mustermann",
+    author: "Erika Exampleface",
     date: datetime.today().display(),
   ),
 )
@@ -91,4 +91,4 @@
   ]
 ]
 
-#thanks-slide(contact-author: "Erika Mustermann")
+#thanks-slide(contact-author: "Erika Exampleface")
