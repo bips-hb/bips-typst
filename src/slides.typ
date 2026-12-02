@@ -426,7 +426,7 @@
               (
                 link(loc, text(
                   fill: font-color-outline-number,
-                  weight: "bold",
+                  weight: font-weight-outline,
                   str(i + 1) + ".",
                 )),
                 link(loc, text(

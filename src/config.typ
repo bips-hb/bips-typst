@@ -105,7 +105,7 @@
 // of the content area they shrink, down to `outline-min-size`.
 #let font-color-outline = bips-blue
 #let font-weight-outline = "medium"
-#let font-color-outline-number = bips-orange
+#let font-color-outline-number = font-color-base
 #let outline-max-size = 1.3
 #let outline-min-size = 0.7 // ~14 entries fit at this size
 #let outline-fill-height = 0.85
