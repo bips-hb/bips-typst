@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `#outline-slide()` — an agenda listing every section slide in BIPS blue, numbered and linked to the section. Entries are 1.3× body text, below the slide title, and shrink only when they would not fit, down to 0.7× body text. Its title is localized ("Outline" / "Gliederung").
+- `#outline-slide()` : an agenda listing every section slide in BIPS blue, numbered and linked to the section. Entries are 1.3× body text, below the slide title, and shrink only when they would not fit, down to 0.7× body text. Its title is localized ("Outline" / "Gliederung").
 - `#slide-note()`: one small grey line in the bottom page margin for sources or further reading, with entries side by side and no footnote markers in the text. It takes no space from the slide content and stays below any footnotes. `(label, url)` pairs become links, with an optional `base` url and `prefix`.
 - `#placeholder[]`: a dashed grey box that reserves space for an image not made yet, labelled with what goes there. By default it fills the space left on the slide or in its column.
 - `text-helpers` module with `#mono[]`, `#to`, `#t[]` and the size helpers, imported separately (`#import text-helpers: *`) so their short names stay out of a deck's namespace unless asked for.
