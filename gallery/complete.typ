@@ -64,9 +64,9 @@
 // AGENDA / OUTLINE
 // ===================================================================
 
-// [BIPS] `outline-slide` lists every `section-slide` with the number of the
-// section's first slide, each entry linked to its section. Entries are sized
-// to fill the slide. The slide itself is uncounted and has no page number.
+// [BIPS] `outline-slide` lists every `section-slide`, numbered and linked to
+// it. Entries stay below the slide title size and shrink only when many would
+// not fit. The slide itself is uncounted and has no page number.
 #outline-slide()
 
 // ===================================================================

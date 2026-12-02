@@ -100,17 +100,17 @@
 #let font-color-section-slide = bips-blue
 #let font-weight-section-slide = "bold"
 
-// Outline slide styling. Entries are sized so that `outline-fill-count`
-// of them span `outline-fill-height` of the content area; fewer keep that
-// size, more shrink down to `outline-min-size` (em of the body text).
+// Outline slide styling. Entries are `outline-max-size` (em of the body text),
+// kept below the slide title; when they would overflow `outline-fill-height`
+// of the content area they shrink, down to `outline-min-size`.
 #let font-color-outline = bips-blue
 #let font-weight-outline = "medium"
-#let font-color-outline-page = bips-text-gray
-#let outline-fill-count = 5
+#let font-color-outline-number = bips-orange
+#let outline-max-size = 1.3
+#let outline-min-size = 0.7 // ~14 entries fit at this size
 #let outline-fill-height = 0.85
 #let outline-row-gap = 0.9 // em, between entries
-#let outline-min-size = 0.7 // em; ~14 entries fit at this size
-#let outline-page-gap = 2em // between an entry and its slide number
+#let outline-number-gap = 0.6em // between a section number and its title
 
 // Thanks slide styling
 #let font-size-thanks-slide-main = 24pt

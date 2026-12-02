@@ -1,4 +1,4 @@
-// Test: outline-slide lists section slides with their first slide number
+// Test: outline-slide lists section slides, numbered
 #import "/bypst.typ": *
 #show: bips-theme
 

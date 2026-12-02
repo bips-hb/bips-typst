@@ -139,8 +139,8 @@ The defaults are `title-size: 26pt`, `subtitle-size: 20pt`, `author-size: 20pt`,
 #outline-slide(title: "Agenda")
 ```
 
-Lists every `#section-slide()` in BIPS blue, each with the number of the first slide in that section and linked to it.
-The entries are sized so that five fill the slide; fewer keep that size, more get smaller, down to 0.7× the body text, where about 14 entries fit.
+Lists every `#section-slide()` in BIPS blue, numbered in orange and linked to the section.
+Entries are 1.3× the body text, below the slide title size, and get smaller only when they would not fit, down to 0.7× the body text, where about 14 entries fit.
 The slide itself is uncounted, so adding it does not change any slide number.
 
 ### Section slides

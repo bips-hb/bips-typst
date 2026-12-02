@@ -387,10 +387,10 @@
 // Outline Slide
 // -------------------------------------------------------------------
 
-/// Agenda slide listing every section slide, each linked to it and followed by
-/// the number of the first slide in that section. Entries are sized to fill the
-/// slide; see the outline constants in config.typ. Uncounted, so adding it
-/// does not shift the numbers it shows.
+/// Agenda slide listing every section slide, numbered and linked to it. Entries
+/// stay below the slide title size and shrink only when many would overflow;
+/// see the outline constants in config.typ. Uncounted, so adding it does not
+/// shift any slide number.
 #let outline-slide(title: auto, ..args) = base-slide(
   title: if title == auto { _localized("outline") } else { title },
   count: false,
@@ -401,12 +401,13 @@
   #context {
     let sections = query(heading.where(level: 1, outlined: true))
     // Line height is ~0.7em with the theme's cap-height/baseline text edges.
-    let n = calc.max(sections.len(), outline-fill-count)
+    let n = calc.max(sections.len(), 1)
     let em-per-height = n * 0.7 + (n - 1) * outline-row-gap
     layout(region => {
+      let fit = region.height * outline-fill-height / em-per-height
       let size = calc.max(
-        region.height * outline-fill-height / em-per-height,
         outline-min-size * text.size,
+        calc.min(fit, outline-max-size * text.size),
       )
       set text(size: size)
       // Entries are links; the theme's link underline would clutter them.
@@ -415,22 +416,24 @@
         horizon,
         grid(
           columns: 2,
-          column-gutter: outline-page-gap,
+          column-gutter: outline-number-gap,
           row-gutter: outline-row-gap * 1em,
-          align: (left + top, right + top),
+          align: (right + top, left + top),
           ..sections
-            .map(h => {
+            .enumerate()
+            .map(((i, h)) => {
               let loc = h.location()
-              // The section slide itself is uncounted, so its section starts
-              // at the next number.
-              let page = utils.slide-counter.at(loc).first() + 1
               (
+                link(loc, text(
+                  fill: font-color-outline-number,
+                  weight: "bold",
+                  str(i + 1) + ".",
+                )),
                 link(loc, text(
                   fill: font-color-outline,
                   weight: font-weight-outline,
                   h.body,
                 )),
-                link(loc, text(fill: font-color-outline-page, str(page))),
               )
             })
             .flatten(),
