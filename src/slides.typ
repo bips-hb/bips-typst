@@ -119,7 +119,9 @@
         footer: progress-footer,
         footer-descent: progress-bar-descent,
       )
-    } else { (:) },
+    } else {
+      (:)
+    },
   )
 
   let config = if has-header {
@@ -147,7 +149,9 @@
   }
 
   let render-body(body) = {
-    let styled = if text-size != none { text(size: text-size)[#body] } else {
+    let styled = if text-size != none {
+      text(size: text-size)[#body]
+    } else {
       body
     }
     _aligned(content-align, styled)
@@ -523,13 +527,19 @@
   qr-url: none,
   ..args,
 ) = touying-slide-wrapper(self => {
-  let thanks-text = if thanks-text == auto { _localized("thanks") } else {
+  let thanks-text = if thanks-text == auto {
+    _localized("thanks")
+  } else {
     thanks-text
   }
-  let contact-title = if contact-title == auto { _localized("contact") } else {
+  let contact-title = if contact-title == auto {
+    _localized("contact")
+  } else {
     contact-title
   }
-  let institution = if institution == auto { _localized("institution") } else {
+  let institution = if institution == auto {
+    _localized("institution")
+  } else {
     institution
   }
   let address = if address == auto { _localized("address") } else { address }

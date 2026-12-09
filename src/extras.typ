@@ -143,7 +143,9 @@
       place(center + bottom, dy: -0.1em, mark(glyph))
     },
   )
-  let style = if self == none { "symbol" } else {
+  let style = if self == none {
+    "symbol"
+  } else {
     self.store.at("callout-icons", default: "symbol")
   }
   let icon-sets = (
@@ -332,7 +334,9 @@
     .map(it => if type(it) == array {
       let (label, url) = it
       link(base + url, label)
-    } else { it })
+    } else {
+      it
+    })
   let note = text(size: font-em-small * 1em, fill: font-color-footnote)[
     #if prefix != none [#prefix ]#entries.join(sep)
   ]
@@ -343,11 +347,15 @@
     // page.margin is a dict of sides, one relative length, or auto.
     let m = page.margin
     let resolve(key, full) = {
-      let side = if type(m) == dictionary { m.at(key, default: auto) } else {
+      let side = if type(m) == dictionary {
+        m.at(key, default: auto)
+      } else {
         m
       }
       // Typst's auto margin: 2.5/21 of the shorter page side
-      if side == auto { 2.5 / 21 * calc.min(page.width, page.height) } else {
+      if side == auto {
+        2.5 / 21 * calc.min(page.width, page.height)
+      } else {
         side.ratio * full + side.length
       }
     }

@@ -21,7 +21,7 @@ jobs:
       # tt (tytanic) runs the test suite; typstyle checks formatting.
       # typstyle is pinned: a new release can reformat unchanged code.
       - name: Install tytanic and typstyle
-        run: cargo install --locked tytanic typstyle@0.15.2
+        run: cargo install --locked tytanic typstyle@0.15.4
 
       - name: Check formatting
         run: just format-check

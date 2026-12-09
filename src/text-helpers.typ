@@ -48,9 +48,13 @@
 /// Example: #t[Results][Ergebnisse]
 #let t(en, ..de) = {
   let de = de.pos().at(0, default: none)
-  let pick(lang) = if lang != "de" { en } else if de == none {
+  let pick(lang) = if lang != "de" {
+    en
+  } else if de == none {
     highlight(fill: red.lighten(70%), en)
-  } else { de }
+  } else {
+    de
+  }
   let input = sys.inputs.at("lang", default: none)
   if input != none { pick(input) } else { context pick(text.lang) }
 }

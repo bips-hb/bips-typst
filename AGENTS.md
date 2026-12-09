@@ -35,7 +35,7 @@ formatting, or a release gate as passing when the tool never ran.
 | `just install`, `just publish`, release tasks | `tyler` (runs under node; install via bun) |
 | `just release-check` | all of the above |
 
-CI installs tytanic and typstyle with `cargo install --locked`. Where there is no
+CI installs tytanic and typstyle with `cargo install --locked`, typstyle pinned in `.github/workflows/ci.yml`. Where there is no
 cargo, fetch the release binaries. This derives both the architecture and the
 Typst floor rather than hardcoding either:
 
@@ -52,9 +52,11 @@ curl -sSL -o /tmp/t.tar.xz \
 tar xf /tmp/t.tar.xz -C /tmp
 sudo install -m755 "/tmp/typst-$arch-unknown-linux-musl/typst" /usr/local/bin/typst
 
-# typstyle: single binary, gnu build (no musl asset published)
+# typstyle: single binary, gnu build (no musl asset published). Use the
+# version CI pins, since a newer release can reformat unchanged code.
+ts=$(grep -oE 'typstyle@[0-9.]+' .github/workflows/ci.yml | cut -d@ -f2)
 curl -sSL -o /tmp/typstyle \
-  "https://github.com/Enter-tainer/typstyle/releases/latest/download/typstyle-$arch-unknown-linux-gnu"
+  "https://github.com/typstyle-rs/typstyle/releases/download/v$ts/typstyle-$arch-unknown-linux-gnu"
 sudo install -m755 /tmp/typstyle /usr/local/bin/typstyle
 
 # tytanic: the binary is `tt`, inside a versioned directory like typst's

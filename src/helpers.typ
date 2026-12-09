@@ -144,7 +144,9 @@
   }
 
   // Both -> bottom (stack reads as a unit above the divider); single -> horizon.
-  let v-align = if title != none and subtitle != none { bottom } else {
+  let v-align = if title != none and subtitle != none {
+    bottom
+  } else {
     horizon
   }
 
@@ -159,7 +161,9 @@
     ).height
     let f = if natural > slide-title-area-height {
       calc.max(min-factor, slide-title-area-height / natural)
-    } else { 1.0 }
+    } else {
+      1.0
+    }
     box(height: slide-title-area-height, width: 100%)[
       // Fix text size so block spacing (em units) doesn't scale with base-size
       #set text(size: font-size-base)
