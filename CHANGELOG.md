@@ -2,6 +2,8 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.8.0]
+
 ## [0.7.0] - December 2026
 
 ### Added
@@ -180,6 +182,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Gallery of example presentations
 - Test suite for validation
 
+[0.8.0]: https://github.com/bips-hb/bips-typst/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/bips-hb/bips-typst/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bips-hb/bips-typst/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/bips-hb/bips-typst/compare/v0.4.0...v0.5.0

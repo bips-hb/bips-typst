@@ -1,6 +1,6 @@
 // To use with a local installation (after `just install`):
-// #import "@local/bypst:0.7.0": *
-#import "@preview/bypst:0.7.0": *
+// #import "@local/bypst:0.8.0": *
+#import "@preview/bypst:0.8.0": *
 // t, to and mono: opt-in text helpers with short names
 #import text-helpers: *
 

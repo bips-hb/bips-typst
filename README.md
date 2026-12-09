@@ -11,7 +11,7 @@ On GitHub that is the upcoming release, which can be ahead of the [latest releas
 ## Quick Start
 
 ```typst
-#import "@preview/bypst:0.7.0": *
+#import "@preview/bypst:0.8.0": *
 
 // Declare presentation info once: config-info() sets the PDF document metadata
 // and title-slide() reads these fields, so they need not be repeated.
@@ -49,7 +49,7 @@ On GitHub that is the upcoming release, which can be ahead of the [latest releas
 The theme is available from the [Typst package registry](https://typst.app/universe/package/bypst), just import it like any other package:
 
 ```typst
-#import "@preview/bypst:0.7.0": *
+#import "@preview/bypst:0.8.0": *
 ```
 
 Please note that the official BIPS logo is not bundled with the package to avoid licensing concerns.
@@ -68,7 +68,7 @@ just install
 Then use the local import instead:
 
 ```typst
-#import "@local/bypst:0.7.0": *
+#import "@local/bypst:0.8.0": *
 ```
 
 ## Slide Types
@@ -281,7 +281,7 @@ The default `height: 1fr` takes the space left on the slide, or in its column, s
 `t`, `to`, `mono` and the [size helpers](#text-size-utilities) `small`, `tiny`, `large` and `huge` have short names that could clash with a deck's own, so they come with a second import:
 
 ```typst
-#import "@preview/bypst:0.7.0": *
+#import "@preview/bypst:0.8.0": *
 #import text-helpers: *              // or pick some: text-helpers: to, mono
 
 _File_ #to _Export_                  // → for menu paths; markup has no -> outside math
@@ -526,7 +526,7 @@ The size helpers are [text helpers](#text-helpers) and need `#import text-helper
 
 ## Examples
 
-The [`gallery/`](https://github.com/bips-hb/bips-typst/tree/v0.7.0/gallery) directory in the repository holds example decks, one per feature area or ecosystem topic (citations, speaker notes, diagrams, data visualisation, a German deck, R with knitr, and more); its README lists them all.
+The [`gallery/`](https://github.com/bips-hb/bips-typst/tree/v0.8.0/gallery) directory in the repository holds example decks, one per feature area or ecosystem topic (citations, speaker notes, diagrams, data visualisation, a German deck, R with knitr, and more); its README lists them all.
 They are not part of the package.
 
 `typst init @preview/bypst` starts from the `basic` template.
