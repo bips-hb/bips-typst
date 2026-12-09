@@ -12,24 +12,24 @@
 // -------------------------------------------------------------------
 
 /// Apply BIPS blue color to text
-/// Example: #blue[This text is blue]
-#let blue(content) = text(fill: bips-blue)[#content]
+/// Example: #blue-text[This text is blue]
+#let blue-text(content) = text(fill: bips-blue)[#content]
 
 /// Apply BIPS logo blue color to text
-/// Example: #logo-blue[This text is the same shade of blue as the BIPS logo]
-#let logo-blue(content) = text(fill: bips-logo-blue)[#content]
+/// Example: #logo-blue-text[This text is the same shade of blue as the BIPS logo]
+#let logo-blue-text(content) = text(fill: bips-logo-blue)[#content]
 
 /// Apply BIPS orange color to text
-/// Example: #orange[This text is orange]
-#let orange(content) = text(fill: bips-orange)[#content]
+/// Example: #orange-text[This text is orange]
+#let orange-text(content) = text(fill: bips-orange)[#content]
 
 /// Apply BIPS green color to text
-/// Example: #green[This text is green]
-#let green(content) = text(fill: bips-green)[#content]
+/// Example: #green-text[This text is green]
+#let green-text(content) = text(fill: bips-green)[#content]
 
 /// Apply gray color to text
-/// Example: #gray[This text is gray]
-#let gray(content) = text(fill: bips-text-gray)[#content]
+/// Example: #gray-text[This text is gray]
+#let gray-text(content) = text(fill: bips-text-gray)[#content]
 
 // -------------------------------------------------------------------
 // Author Affiliation Helper
@@ -302,9 +302,80 @@
 
 /// Footnote-area citation — numeric superscript inline, the citation in the
 /// footnote. Defaults to prose form (parentheses read poorly after a
-/// superscript).
-/// Example: text#footcite(<knuth1984>)
-#let footcite(label, form: "prose") = footnote(cite(label, form: form))
+/// superscript). Several labels share one marker and one footnote line.
+/// Example: text#footcite(<knuth1984>)   text#footcite(<a>, <b>)
+#let footcite(..labels, form: "prose", sep: "; ") = footnote(
+  labels.pos().map(l => cite(l, form: form)).join(sep),
+)
+
+// -------------------------------------------------------------------
+// Slide Notes and Placeholders
+// -------------------------------------------------------------------
+
+/// One small grey line at the slide bottom for sources or further reading.
+/// Unlike footnotes, entries sit side by side and add no markers to the text.
+/// Items are content, or `(label, url)` pairs turned into links; `base` is
+/// prepended to every pair's url.
+///
+/// It sits in the bottom page margin, below any footnotes, and takes no space
+/// from the slide content. Write it on a line of its own, in the body or a
+/// column: inline it splits the paragraph or sits lower, and it takes the
+/// size of surrounding resized text. Keep it to one line: a second one runs
+/// into the page edge.
+///
+/// Example: #slide-note(citet(<a>), citet(<b>))
+/// With links: #slide-note(prefix: [Docs:], base: "https://docs.gitlab.com/",
+///   ("Groups", "user/group/"), ("Projects", "user/project/"))
+#let slide-note(prefix: none, base: "", sep: [ · ], ..items) = {
+  let entries = items
+    .pos()
+    .map(it => if type(it) == array {
+      let (label, url) = it
+      link(base + url, label)
+    } else { it })
+  let note = text(size: font-em-small * 1em, fill: font-color-footnote)[
+    #if prefix != none [#prefix ]#entries.join(sep)
+  ]
+  // Anchored to the page, not the enclosing region: a column or the footnote
+  // area would otherwise move it, and a float would take space from content.
+  context {
+    let pos = here().position()
+    // page.margin is a dict of sides, one relative length, or auto.
+    let m = page.margin
+    let resolve(key, full) = {
+      let side = if type(m) == dictionary { m.at(key, default: auto) } else {
+        m
+      }
+      // Typst's auto margin: 2.5/21 of the shorter page side
+      if side == auto { 2.5 / 21 * calc.min(page.width, page.height) } else {
+        side.ratio * full + side.length
+      }
+    }
+    // No vertical alignment: place at the current flow position, pos.y.
+    place(
+      left,
+      dx: resolve("left", page.width) - pos.x,
+      dy: page.height - resolve("bottom", page.height) - pos.y + slide-note-gap,
+      note,
+    )
+  }
+}
+
+/// Reserved space for an image or figure that is not available yet: a dashed
+/// grey box with a description of what goes there. Swap it for `image(...)`
+/// once the file exists. The default `height: 1fr` takes the space left on
+/// the slide (or in its column), so content after it needs a fixed height.
+///
+/// Example: #placeholder[Screenshot: project overview page]
+/// With options: #placeholder(height: 6cm)[Forest plot of the main effects]
+#let placeholder(width: 100%, height: 1fr, body) = block(
+  width: width,
+  height: height,
+  inset: 0.5em,
+  fill: placeholder-fill,
+  stroke: placeholder-stroke,
+  align(center + horizon, text(fill: font-color-footnote, body)),
+)
 
 // -------------------------------------------------------------------
 // Miscellaneous Helpers

@@ -22,3 +22,7 @@ tests/*/out/
 # OS files
 .DS_Store
 presentations
+
+# DeutschlandGPT Code output (skills/ and commands/ are committed)
+.deutschlandgpt/plans/
+.deutschlandgpt/reviews/

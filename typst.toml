@@ -1,6 +1,6 @@
 [package]
 name = "bypst"
-version = "0.6.0"
+version = "0.7.0"
 entrypoint = "bypst.typ"
 authors = ["Lukas Burk <burk@leibniz-bips.de>"]
 license = "MIT"
@@ -32,6 +32,7 @@ exclude = [
   "bips-logo.png",
   "TODO.md",
   ".fonts/",
+  ".deutschlandgpt/",
 ]
 
 [tool.tyler]
@@ -41,6 +42,7 @@ ignore = [
   ".git{,/**,/**/.*}",
   ".github{,/**}",
   ".claude{,/**}",
+  ".deutschlandgpt{,/**}",
   ".DS_Store",
   "**/.DS_Store",
   ".gitignore",

@@ -12,6 +12,7 @@
 // Run: typst compile --root . gallery/typst-basics.typ
 
 #import "../bypst.typ": *
+#import text-helpers: small
 
 // [Touying] Declare presentation info once via config-info(): it populates the
 // PDF document metadata (title/author shown in viewers) AND title-slide() reads

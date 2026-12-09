@@ -15,6 +15,7 @@
 // knitr.typ and knitr-files/ are generated and gitignored; edit this file.
 
 #import "../bypst.typ": *
+#import text-helpers: small
 
 #show: bips-theme.with(
   config-info(

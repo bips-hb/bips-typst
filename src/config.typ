@@ -100,6 +100,18 @@
 #let font-color-section-slide = bips-blue
 #let font-weight-section-slide = "bold"
 
+// Outline slide styling. Entries are `outline-max-size` (em of the body text),
+// kept below the slide title; when they would overflow `outline-fill-height`
+// of the content area they shrink, down to `outline-min-size`.
+#let font-color-outline = bips-blue
+#let font-weight-outline = "medium"
+#let font-color-outline-number = font-color-base
+#let outline-max-size = 1.3
+#let outline-min-size = 0.7 // ~14 entries fit at this size
+#let outline-fill-height = 0.85
+#let outline-row-gap = 0.9 // em, between entries
+#let outline-number-gap = 0.6em // between a section number and its title
+
 // Thanks slide styling
 #let font-size-thanks-slide-main = 24pt
 #let font-color-thanks-slide-main = bips-blue
@@ -124,6 +136,18 @@
 
 // Footnote entry text size, as a fraction of the base body size
 #let font-scale-footnote = 0.8
+
+// Secondary text at the slide bottom (footnotes, slide-note): lighter than
+// body text so it recedes behind the slide content.
+#let font-color-footnote = luma(110)
+#let footnote-separator-stroke = 0.5pt + luma(160)
+
+// Distance from the content area's bottom edge down to slide-note's top
+#let slide-note-gap = 0.25em
+
+// Placeholder box for figures not yet available
+#let placeholder-fill = luma(245)
+#let placeholder-stroke = (paint: luma(160), dash: "dashed")
 
 // Bottom page margin, shared by theme.typ's config-page and slides.typ's
 // header config-page (both set explicit margins that must match).
@@ -154,6 +178,7 @@
     thanks: "Thank you for your attention!",
     contact: "Contact",
     references: "References",
+    outline: "Outline",
     institution: bips-en,
     address: [Achterstraße 30\ 28359 Bremen\ Germany],
   ),
@@ -161,6 +186,7 @@
     thanks: "Vielen Dank für Ihre Aufmerksamkeit!",
     contact: "Kontakt",
     references: "Literatur",
+    outline: "Gliederung",
     institution: bips-de,
     address: [Achterstraße 30\ 28359 Bremen\ Deutschland],
   ),

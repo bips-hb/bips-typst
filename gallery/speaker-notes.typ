@@ -18,6 +18,7 @@
 //   Add `--input notes=true` to render the notes beside each slide in the PDF.
 
 #import "../bypst.typ": *
+#import text-helpers: small
 
 // [Touying] enable-pdfpc records the notes into the exported sidecar. The deck
 // stays a normal 16:9 PDF (the proper input for pdfpc). Passing

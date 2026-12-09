@@ -12,6 +12,8 @@
 // Run: typst compile --root . gallery/complete.typ
 
 #import "../bypst.typ": *
+// [BIPS] t, to and mono are opt-in, since their short names could clash.
+#import text-helpers: *
 
 // [BIPS] Apply the BIPS theme with default settings.
 // Optional overrides: base-size, slide-title-size, heading-*-size, etc.
@@ -62,17 +64,10 @@
 // AGENDA / OUTLINE
 // ===================================================================
 
-// [Touying] `outline()` builds an agenda from the section slides — each
-// `section-slide` emits an outlined heading, so the table of contents stays
-// in sync automatically. (For a long outline that needs more than one column,
-// wrap it in `components.adaptive-columns(...)`.)
-// [BIPS] An agenda is conventionally unnumbered, so this uses `base-slide`
-// with `count: false` (does not advance the counter) and `page-number: false`
-// (no number, which would otherwise crowd the outline's right-aligned page
-// references). The logo stays on.
-#base-slide(title: "Outline", count: false, page-number: false)[
-  #outline(title: none, indent: 1em)
-]
+// [BIPS] `outline-slide` lists every `section-slide`, numbered and linked to
+// it. Entries stay below the slide title size and shrink only when many would
+// not fit. The slide itself is uncounted and has no page number.
+#outline-slide()
 
 // ===================================================================
 // SLIDE TYPES
@@ -100,6 +95,11 @@
 
   // [Typst] Standard Typst formatting works as expected:
   - Inline `code` uses Fira Mono at matching metrics
+  // [BIPS] `#mono[]` works like `#strong[]`: it styles markup rather than
+  // quoting it verbatim as backticks do, so it can hold links or emphasis:
+  - `#mono[]` takes markup: #link("https://typst.app")[#mono[typst.app]], #mono[*bold*]
+  // [BIPS] `#to` is a right arrow; Typst markup has no `->` outside math:
+  - Menu paths: _File_ #to _Export_ #to _PDF_
   - Footnotes work naturally#footnote[Like this one — appears at the slide bottom.]
 ]
 
@@ -127,7 +127,7 @@
 // [BIPS] Content slide with title only (no subtitle) — renders slightly larger.
 #bips-slide(title: "Color Utilities & Headings")[
   // [BIPS] Color helper functions for inline coloring:
-  #blue[`#blue[]`], #orange[`#orange[]`], #green[`#green[]`], #gray[`#gray[]`], #logo-blue[`#logo-blue[]`]
+  #blue-text[`#blue-text[]`], #orange-text[`#orange-text[]`], #green-text[`#green-text[]`], #gray-text[`#gray-text[]`], #logo-blue-text[`#logo-blue-text[]`]
   // [Typst] These demo headings are excluded from the agenda/outline() with a
   // scoped `set heading(outlined: false)` so they don't pollute the table of
   // contents (they only exist here to show heading styling).
@@ -166,11 +166,11 @@
 
   // [BIPS] `three-columns[][][]` — three equal columns
   #three-columns[
-    #blue[Column A]
+    #blue-text[Column A]
   ][
-    #orange[Column B]
+    #orange-text[Column B]
   ][
-    #green[Column C]
+    #green-text[Column C]
   ]
 ]
 
@@ -282,14 +282,37 @@
   ]
 ]
 
+// [BIPS] `#placeholder[]` reserves space for a figure that does not exist
+// yet, labelled with what goes there. Swap in `image(...)` once it does.
+#bips-slide(title: "Placeholders for Figures")[
+  // [BIPS] `#slide-note()`: one grey line at the slide bottom, entries side by
+  // side. `(label, url)` pairs become links with `base` prepended. Write it
+  // first, so it claims its space before the placeholder fills the rest.
+  #slide-note(
+    prefix: [Typst docs:],
+    base: "https://typst.app/docs/reference/",
+    ("image", "visualize/image/"),
+    ("figure", "model/figure/"),
+  )
+  #two-columns(columns: (1fr, 1.4fr))[
+    While drafting, plan the layout before the figures exist.
+
+    The default `height: 1fr` fills the space left in the column or slide.
+  ][
+    #placeholder[Screenshot: the export dialog]
+  ]
+]
+
 // [BIPS] `show-line: false` hides the gradient separator under the title.
 // Useful for transparent graphics or logos where the line would be
 // distracting. Logo and page number stay on; the counter keeps running.
 // (For a truly chrome-free full-bleed image, use `empty-slide` — see below.)
-#bips-slide(title: "Hidden Divider Line", show-line: false)[
-  #align(center + horizon)[
-    #image("/logo.png", height: 70%)
-  ]
+#bips-slide(
+  title: "Hidden Divider Line",
+  show-line: false,
+  content-align: center + horizon,
+)[
+  #image("/logo.png", height: 70%)
 ]
 
 // [BIPS] Tables and math — styled automatically by the theme.
@@ -510,8 +533,13 @@
 // `page-number: false` hides the number that the edge-to-edge image would
 // otherwise cover. `show-logo: false` keeps it truly full-frame. `count` and
 // `page-number` are independent toggles, so any combination is possible.
-#empty-slide(count: true, page-number: false, show-logo: false)[
-  #align(center + horizon)[#image("/logo.png", height: 90%)]
+#empty-slide(
+  count: true,
+  page-number: false,
+  show-logo: false,
+  content-align: center + horizon,
+)[
+  #image("/logo.png", height: 90%)
 ]
 
 // [BIPS] Thanks/contact slide with QR code.

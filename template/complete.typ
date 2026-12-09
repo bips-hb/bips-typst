@@ -1,6 +1,8 @@
 // To use with a local installation (after `just install`):
-// #import "@local/bypst:0.6.0": *
-#import "@preview/bypst:0.6.0": *
+// #import "@local/bypst:0.7.0": *
+#import "@preview/bypst:0.7.0": *
+// t, to and mono: opt-in text helpers with short names
+#import text-helpers: *
 
 // One `#set text(lang: "de")` here would switch Typst's output and the
 // theme's own strings (thanks slide, references title) to German.
@@ -66,7 +68,20 @@
   #pause
   + Choose the estimator
 
-  #uncover(3)[#blue[All three steps follow #citet(<rothman2008>).]]
+  #uncover(3)[#blue-text[All three steps follow #citet(<rothman2008>).]]
+]
+
+#bips-slide(title: "Sources and Placeholders")[
+  // One grey line in the bottom margin, entries side by side, no footnote markers.
+  #slide-note(prefix: [See also:], citet(<rubin1974>), citet(<rothman2008>))
+  #two-columns[
+    - Several sources share one footnote#footcite(<rubin1974>, <rothman2008>)
+    - Menu paths: _File_ #to _Export_
+    - #mono[analysis.R] in the code font
+  ][
+    // Reserves the space until the figure exists; swap in image(...) then.
+    #placeholder[Directed acyclic graph of the study design]
+  ]
 ]
 
 #section-slide("Results")
@@ -89,9 +104,9 @@
   The wider pane carries the main argument.
 
   #two-columns[
-    #orange[Nested left column]
+    #orange-text[Nested left column]
   ][
-    #green[Nested right column]
+    #green-text[Nested right column]
   ]
 
   #small[Smaller text]#footnote[Footnotes collect at the bottom of the slide.] and #tiny[fine print].
@@ -102,7 +117,7 @@
 ]
 
 #empty-slide(content-align: center + horizon)[
-  #huge[#blue[An empty slide for a single statement]]
+  #huge[#blue-text[An empty slide for a single statement]]
 ]
 
 #bibliography-slide(bib: read("references.bib"))
