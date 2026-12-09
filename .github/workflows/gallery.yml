@@ -32,11 +32,6 @@ jobs:
         with:
           typst-version: "0.15.0"
 
-      - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
-
       - name: Download Fira fonts
         run: |
           mkdir -p .fonts

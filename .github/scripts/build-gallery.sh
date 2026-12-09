@@ -14,12 +14,12 @@ for src in gallery/*.typ; do
   name=$(basename "$src" .typ)
   echo "Compiling $name..."
   typst compile --root . "${font_args[@]}" "$src" "_site/${name}.pdf"
-  pdftoppm -png -singlefile -r 150 "_site/${name}.pdf" "_site/${name}"
+  typst compile --root . "${font_args[@]}" --pages 1 --ppi 150 "$src" "_site/${name}.png"
 done
 
 # The bilingual deck also gets its German build
 typst compile --root . "${font_args[@]}" --input lang=de gallery/bilingual.typ _site/bilingual-de.pdf
-pdftoppm -png -singlefile -r 150 _site/bilingual-de.pdf _site/bilingual-de
+typst compile --root . "${font_args[@]}" --input lang=de --pages 1 --ppi 150 gallery/bilingual.typ _site/bilingual-de.png
 
 # Collect demo names for the HTML page
 demos=()
