@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   # Formatting + the tytanic test suite. tytanic bundles its own Typst, so these

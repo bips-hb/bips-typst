@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths:
       - "*.typ"
+      - "src/**"
       - "gallery/**"
       - ".github/**"
+  workflow_dispatch:
 
 permissions:
   pages: write
