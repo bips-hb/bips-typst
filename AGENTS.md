@@ -270,81 +270,52 @@ Touying bump.
 
 ## Development workflow (branch model)
 
-**`main` is ALWAYS the currently published release.** It matches
-`@preview/bypst:<version>` on Typst Universe exactly — same code, same README,
-same version number. Never develop on `main`.
+**Development happens on `main`**, with short-lived feature branches as needed.
+Releases are tags on `main`, not a branch: see [ADR 0006](docs/adr/0006-develop-on-main.md).
 
-**All development happens on `dev`** (and short-lived feature branches off it).
-`dev` represents the *upcoming* release: its `typst.toml` version and all
-`bypst:` import refs are already set to the next version, and its README and
-docs describe the upcoming features.
+**Version:** `typst.toml` always carries the *upcoming* release, so it is equal to or ahead of the latest version on Typst Universe.
+Set it once when a cycle begins with `just set-version X.Y.Z`, which rewrites `typst.toml`, every `bypst:` import in `README.md`, `gallery/README.md` and `template/`, and the README's tag-specific links.
+Do not bump on every push: published versions stay consecutive.
+Gallery and test files use relative or root-absolute imports, so they are version-agnostic and untouched.
+Verify with `grep -rn "bypst:" README.md gallery/README.md template/`.
 
-**README convention:** the README always documents the current branch as if it
-were already published — examples import `@preview/bypst:<version>`, never
-`@local`, and freely document the branch's features. The only `@local` mention is
-in the local-development install instructions. So on `dev` the README describes
-the next release; when `dev` merges to `main` at release time, `main`'s README is
-already correct. No per-change "is this release-coupled?" juggling.
-
-**Version:** set the whole-repo version with `just set-version X.Y.Z`, which
-rewrites `typst.toml` and every `bypst:` import in `README.md`,
-`gallery/README.md` and `template/`. Do this on `dev` when a new cycle begins.
-Gallery and test files use relative or root-absolute imports, so they are
-version-agnostic and untouched. Verify with
-`grep -rn "bypst:" README.md gallery/README.md template/`.
+**README convention:** the README documents the version in `typst.toml` as if it were already published.
+Examples import `@preview/bypst:<version>`, never `@local`, and freely document unreleased features.
+The only `@local` mention is in the local-development install instructions.
+On GitHub the README is therefore ahead of Universe during a cycle. Its note under the badges says so, and the README shipped in each package matches that package.
 
 ## Publishing to Typst Universe
 
 Packaging guidelines:
 <https://github.com/typst/packages/blob/main/docs/README.md>
 
-Releases are built and published with **tyler**, the same tool `just install`
-uses. `tyler build . --publish` assembles the clean bundle into `dist/` (applying
-the `[tool.tyler] ignore` list in `typst.toml`), clones `typst/packages`, creates
-a `bypst-<version>` branch, copies the bundle in, and opens the PR.
+Releases are built and published with **tyler**, the same tool `just install` uses.
+`tyler build . --publish` assembles the clean bundle into `dist/` (applying the `[tool.tyler] ignore` list in `typst.toml`), clones `typst/packages`, creates a `bypst-<version>` branch, copies the bundle in, and opens the PR.
 
-Before release, verify against the packaging guidelines: the README has examples
-and the current version number; template files use absolute imports
-(`@preview/bypst:X.Y.Z`), not relative paths; manifest licenses match the license
-files; no large or unnecessary files in the bundle.
+Before release, verify against the packaging guidelines: the README has examples and the current version number; template files use absolute imports (`@preview/bypst:X.Y.Z`), not relative paths; manifest licenses match the license files; no large or unnecessary files in the bundle.
 
-**Order: publish from `dev` → wait for the `typst/packages` PR to merge → only
-then squash-merge to `main` → tag.**
+**Order: publish from `main` → wait for the `typst/packages` PR to merge → tag the published commit → start the next cycle.**
 
-1. On `dev`: confirm the version is set (`grep '^version' typst.toml`).
-2. On `dev`: add the release date to the `CHANGELOG.md` section, which is already
-   named for the version rather than `[Unreleased]`. After tagging, update its
-   compare link from `...HEAD` to `...vX.Y.Z`.
+1. Confirm the version is set (`grep '^version' typst.toml`).
+2. Add the release date to the `CHANGELOG.md` section, which is already named for the version rather than `[Unreleased]`.
 3. `just release-check` (tests, format-check, check-deps, all gallery decks).
 4. Inspect the bundle before shipping it:
    `tyler build . --no-bump --no-check --outdir /tmp/bypst-check && find /tmp/bypst-check -type f`.
    Anything gitignored-but-on-disk can leak in.
-5. Publish: `tyler build . --no-bump --publish` (needs GitHub auth; `--no-bump`
-   keeps the set version).
-6. If `typst-package-check` flags anything, fix it on `dev` as an ordinary commit
-   and re-run step 5 — tyler force-recreates the branch and updates the same PR.
-   No amending, because no release commit exists yet.
-7. **Wait for the `typst/packages` PR to actually merge.** Nothing below happens
-   before it does.
-8. Squash-merge so `main` reads as one commit per release:
-   `git switch main && git merge --squash dev && git commit -m "Release vX.Y.Z"`.
-9. Tag `main` and cut the GitHub release.
-10. Create a fresh `dev` from `main`. Keep the old `dev` as a history archive; do
-    not hard-delete it.
-11. On the new `dev`, start the next cycle: `just set-version <next>`, plus a
-    fresh CHANGELOG section and compare link.
+5. Publish: `just publish` (`tyler build . --no-bump --publish`, which needs GitHub auth, with `--no-bump` keeping the set version).
+   Note the commit you published from: `git rev-parse HEAD`.
+6. If `typst-package-check` or a reviewer flags anything, fix it as an ordinary commit and re-run step 5.
+   tyler force-recreates the branch and updates the same PR, and the published commit is now the new one.
+7. **Wait for the `typst/packages` PR to actually merge.** Nothing below happens before it does.
+   Other work may land on `main` meanwhile, but it is not part of this release.
+8. Tag the published commit and cut the GitHub release:
+   `git tag -a vX.Y.Z -m 'Release vX.Y.Z' <commit> && git push origin vX.Y.Z && gh release create vX.Y.Z`.
+   The README's Universe badge reads the latest GitHub release, so this step is not optional.
+9. Start the next cycle in one commit: `just set-version <next>`, a fresh CHANGELOG section with a `...HEAD` compare link, and the finished section's link changed from `...HEAD` to `...vX.Y.Z`.
 
-**Why publish before merging to `main`:** `main` is defined as "exactly the
-currently published release". Cutting it first would claim a release while the
-PR was still unreviewed, and any review fix would mean amending an
-already-published-looking commit. Publishing from `dev` keeps `main` truthful.
-The squash means `main`'s content still matches the published bundle exactly, and
-recreating `dev` from `main` each cycle means no long-lived branch diverges from
-the squash commit.
-
-Tagging last also avoids re-tagging HEAD every time a publish round-trip needs
-another commit. A `typst-package-check` "failure" with 0 errors and N warnings is
-non-blocking, but dep-version warnings are worth clearing before the final tag.
+**Why tag last:** the tag claims a release, so it waits until Universe has accepted it.
+A review round-trip then only adds commits, never moves a tag.
+A `typst-package-check` "failure" with 0 errors and N warnings is non-blocking, but dep-version warnings are worth clearing before the tag.
 
 **tyler notes:** tyler runs under node, so the active node version matters. If a
 local validation step crashes, upgrade tyler, or pass `--no-check` — the

@@ -238,14 +238,12 @@ publish:
 # Print the ordered release checklist. AGENTS.md ("Publishing to Typst
 # Universe") is the source of truth; keep the two in step.
 release:
-    @echo "Release checklist (publish from dev first; main and the tag come last):"
-    @echo "  1. On dev: version set (grep '^version' typst.toml); date the CHANGELOG section"
+    @echo "Release checklist (publish from main; the tag comes last):"
+    @echo "  1. Version set (grep '^version' typst.toml); date the CHANGELOG section"
     @echo "  2. just release-check       — tests, format, deps, gallery"
     @echo "  3. Inspect the bundle: tyler build . --no-bump --no-check --outdir /tmp/bypst-check"
-    @echo "  4. just publish             — opens/updates the typst/packages PR"
-    @echo "  5. Fix any review findings on dev, re-run 'just publish'"
+    @echo "  4. just publish             — opens/updates the typst/packages PR; note git rev-parse HEAD"
+    @echo "  5. Fix any review findings as new commits, re-run 'just publish'"
     @echo "  6. Wait for the typst/packages PR to MERGE"
-    @echo "  7. git switch main && git merge --squash dev && git commit -m 'Release vX.Y.Z'"
-    @echo "  8. git tag -a vX.Y.Z -m 'Release vX.Y.Z' && git push origin main vX.Y.Z && gh release create vX.Y.Z"
-    @echo "  9. CHANGELOG compare link ...HEAD -> ...vX.Y.Z; new dev from main (keep old dev)"
-    @echo " 10. On new dev: just set-version <next>, fresh CHANGELOG section"
+    @echo "  7. git tag -a vX.Y.Z -m 'Release vX.Y.Z' <published commit> && git push origin vX.Y.Z && gh release create vX.Y.Z"
+    @echo "  8. Next cycle, one commit: just set-version <next>, fresh CHANGELOG section, old compare link ...HEAD -> ...vX.Y.Z"

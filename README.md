@@ -1,6 +1,12 @@
 # bypst: BIPS Presentation Template
 
+[![Typst Universe](https://img.shields.io/github/v/release/bips-hb/bips-typst?label=typst%20universe&color=239dad)](https://typst.app/universe/package/bypst)
+[![CI](https://github.com/bips-hb/bips-typst/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bips-hb/bips-typst/actions/workflows/ci.yml)
+
 A 16:9 presentation template for [BIPS](https://www.leibniz-bips.de/) using [Typst](https://typst.app/) and [Touying](https://touying-typ.github.io/). Based on the institutional style from [bips-beamer](http://github.com/bips-hb/bips-beamer).
+
+This README documents the version in `typst.toml`.
+On GitHub that is the upcoming release, which can be ahead of the [latest release on Typst Universe](https://typst.app/universe/package/bypst), so check which version your deck imports.
 
 ## Quick Start
 
